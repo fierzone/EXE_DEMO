@@ -18,6 +18,8 @@ export const metadata: Metadata = {
   description: "Nền tảng kết nối sinh viên với các công việc ngắn hạn uy tín.",
 };
 
+import { AuthProvider } from "@/contexts/AuthContext";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -29,7 +31,7 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
       </head>
       <body className={`${plusJakartaSans.variable} ${beVietnamPro.variable} font-display bg-background-light text-slate-900 antialiased`}>
-        {children}
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );
