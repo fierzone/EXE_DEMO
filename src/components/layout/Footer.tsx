@@ -41,9 +41,9 @@ export default function Footer() {
                 <div>
                     <h4 className="font-bold text-slate-900 mb-6">Hỗ trợ</h4>
                     <ul className="space-y-4 text-sm text-slate-500">
-                        <li><Link className="hover:text-primary transition-colors" href="#">Trung tâm trợ giúp</Link></li>
-                        <li><Link className="hover:text-primary transition-colors" href="#">Điều khoản dịch vụ</Link></li>
-                        <li><Link className="hover:text-primary transition-colors" href="#">Liên hệ</Link></li>
+                        <li><Link className="hover:text-primary transition-colors" href="/help-center">Trung tâm trợ giúp</Link></li>
+                        <li><Link className="hover:text-primary transition-colors" href="/terms">Điều khoản dịch vụ</Link></li>
+                        <li><Link className="hover:text-primary transition-colors" href="/contact">Liên hệ</Link></li>
                     </ul>
                 </div>
             </div>

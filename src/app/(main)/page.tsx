@@ -37,6 +37,20 @@ export default function LandingPage() {
             </Link>
           </div>
 
+          <form action="/jobs" method="GET" className="mt-8 relative max-w-2xl flex items-center bg-white p-2 rounded-[2rem] shadow-xl border border-slate-100 group focus-within:ring-4 focus-within:ring-primary/20 transition-all">
+            <span className="material-symbols-outlined text-slate-400 font-black ml-4 shrink-0 transition-colors group-focus-within:text-primary">search</span>
+            <input
+              name="q"
+              type="text"
+              placeholder="Tìm theo kỹ năng, ngôn ngữ or tên công việc..."
+              className="flex-1 bg-transparent border-none py-4 px-4 text-slate-700 font-bold italic outline-none placeholder:font-medium placeholder:text-slate-400"
+              autoComplete="off"
+            />
+            <button type="submit" className="bg-slate-900 hover:bg-black text-white font-black px-8 py-4 rounded-3xl transition-colors italic whitespace-nowrap">
+              Tìm việc
+            </button>
+          </form>
+
           <div className="flex items-center gap-6 pt-8">
             <div className="flex -space-x-4">
               {[1, 2, 3, 4].map((i) => (

@@ -1,7 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
 
-export default function JobsPage() {
+export default function JobsPage({
+    searchParams,
+}: {
+    searchParams: { q?: string };
+}) {
+    const searchQuery = searchParams.q || "";
+
     return (
         <main className="bg-slate-50 min-h-screen">
             <div className="max-w-[1440px] mx-auto px-6 py-12">
@@ -18,8 +24,13 @@ export default function JobsPage() {
                                 Marketplace <span className="text-primary italic">Tasks</span> 🚀
                             </h1>
                             <p className="text-slate-500 mt-4 text-lg font-medium italic max-w-2xl">Kết nối sinh viên FPT với các công việc ngắn hạn từ SME. Không cần CV, chỉ cần làm được việc.</p>
+                            {searchQuery && (
+                                <p className="mt-4 text-lg font-medium">
+                                    Kết quả tìm kiếm cho: <strong className="text-primary">"{searchQuery}"</strong>
+                                </p>
+                            )}
                         </div>
-                        <div className="flex items-center gap-4 bg-white p-2 rounded-2xl border border-slate-100 shadow-sm">
+                        <div className="flex items-center gap-4 bg-white p-2 rounded-2xl border border-slate-100 shadow-sm shrink-0">
                             <div className="px-4 py-2 bg-primary/5 rounded-xl border border-primary/10">
                                 <p className="text-[10px] font-black text-primary uppercase tracking-widest leading-none mb-1">Live Tasks</p>
                                 <p className="text-xl font-black text-slate-900 leading-none italic">142</p>
@@ -75,14 +86,17 @@ export default function JobsPage() {
                     {/* Job Cards List */}
                     <div className="flex-1 space-y-8">
                         {/* Search Bar */}
-                        <div className="relative group mb-10">
+                        <form action="/jobs" method="GET" className="relative group mb-10">
                             <span className="material-symbols-outlined absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors font-black">search</span>
                             <input
+                                name="q"
+                                defaultValue={searchQuery}
                                 className="w-full bg-white border-2 border-slate-100 focus:border-primary/20 rounded-[2rem] py-5 pl-16 pr-8 outline-none transition-all font-black italic text-slate-700 shadow-sm text-lg"
                                 placeholder="Search by task, skill or hashtag..."
                                 type="text"
                             />
-                        </div>
+                            <button type="submit" className="hidden">Search</button>
+                        </form>
 
                         {/* Task Cards */}
                         <div className="grid grid-cols-1 gap-6">
